@@ -1,0 +1,4 @@
+version: 1
+bundleID: it.eeglab.app
+infoPath: Info.plist
+iconPath: Icon.png

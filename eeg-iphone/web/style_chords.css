@@ -1,0 +1,54 @@
+/* Additions to the Chords style for the phone: safe areas (notch and bottom bar), app windows. */
+
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; }
+
+.rec-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: #ef4444; margin-right: 6px; display: inline-block;
+  animation: blink 1s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- app windows (separate windows on the PC) ---------- */
+body.with-window { overflow: hidden; }
+.window {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  background: #ffffff; color: #111111;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+}
+.window.minimized { display: none; }
+.window.darkened { background: #000; }
+/* iOS-style top bar: "Close" on the left, title in the middle, "minimize" (down arrow) on the right */
+.window-bar {
+  display: grid; grid-template-columns: minmax(64px, 1fr) auto minmax(64px, 1fr); align-items: center; flex: none;
+  padding: env(safe-area-inset-top) 8px 0; min-height: calc(44px + env(safe-area-inset-top));
+  background: var(--ios-bar); color: var(--ios-text); border-bottom: 0.5px solid var(--ios-separator);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  font: 17px/1.2 var(--ios-font); letter-spacing: -0.022em;
+}
+.window.darkened .window-bar { background: #000; border-bottom-color: transparent; }
+.window-title { font-weight: 600; text-align: center; min-width: 0; max-width: 58vw; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.window-button { display: inline-flex; align-items: center; justify-content: center; height: 44px;
+  background: none; border: 0; font: inherit; -webkit-tap-highlight-color: transparent; }
+.window-button:active { opacity: 0.4; }
+.window-button[data-azione="chiudi"] { justify-self: start; padding: 0 8px; color: var(--ios-accent); }
+.window-button[data-azione="riduci"] { justify-self: end; width: 44px; }
+.window-button[data-azione="riduci"] i { width: 30px; height: 30px; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 13px; background: var(--ios-fill); color: var(--ios-muted-solid); }
+.window-body {
+  flex: 1; min-height: 0; position: relative; overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+  font: 13px/1.3 -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+.window-body.scrollable { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* Qt-style controls inside the windows */
+.qt-button {
+  min-height: 36px; padding: 6px 14px; border: 1px solid #adadad; border-radius: 4px;
+  background: linear-gradient(#fdfdfd, #e6e6e6); color: #111; font: inherit;
+}
+.qt-button:active { background: #dadada; }
+.qt-button:disabled { color: #999; background: #f0f0f0; }
+.qt-label { padding: 4px 8px; }

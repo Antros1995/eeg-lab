@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Home page of the EEG Lab app, in iOS style: the board (connect / disconnect), the Chords CSV recording
+  and the groups of apps (Upside Down Labs, My EEG Lab, Games, Analysis). Tapping a group opens its list.
+  Connection, recording and apps run in here (js/chords/home.js), as in Chords-Python
+  (chordspy/templates/index.html, MIT licence, (c) 2024 Upside Down Labs). It works offline: icons and
+  Plotly are in vendor/ (tools/prepare_libraries.mjs).
+  Texts: English in the element, Italian in data-it (js/lang.js picks the language of the phone).
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>EEG Lab</title>
+    <link href="vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="vendor/chords.css" rel="stylesheet">
+    <link href="style_chords.css" rel="stylesheet">
+    <link href="style_apple.css" rel="stylesheet">
+    <link href="style_home.css" rel="stylesheet">
+    <link href="style_eeglab.css" rel="stylesheet">
+    <link href="style_analysis.css" rel="stylesheet">
+</head>
+
+<body class="home">
+    <!-- home screen -->
+    <div id="home-view" class="view active">
+        <nav class="nav-bar">
+            <span class="bar-side"></span>
+            <span class="bar-title">EEG Lab</span>
+            <span class="bar-side right">
+                <button id="info-btn" class="nav-icon" aria-label="About" data-it-aria-label="Informazioni"><i class="fas fa-circle-info"></i></button>
+            </span>
+        </nav>
+        <main class="content">
+            <h1 class="large-title">EEG Lab</h1>
+
+            <section class="card board">
+                <div class="board-head">
+                    <div class="app-icon large" style="--c1:#5e5ce6;--c2:#0a84ff"><i class="fas fa-brain"></i></div>
+                    <div class="board-texts">
+                        <div class="board-name">Neuro PlayGround Lite</div>
+                        <div class="board-sub"><span id="board-dot" class="dot"></span><span id="board-status" data-it="Non collegata">Not connected</span></div>
+                    </div>
+                </div>
+                <div class="segmented" role="radiogroup" aria-label="Connection" data-it-aria-label="Collegamento">
+                    <button data-protocol="ble" class="connection-btn" role="radio"><i class="fab fa-bluetooth-b"></i> Bluetooth</button>
+                    <button data-protocol="sim" class="connection-btn" role="radio"><i class="fas fa-flask"></i> <span data-it="Simulatore">Simulator</span></button>
+                </div>
+                <button id="connect-btn" class="button primary" data-it="Collega">Connect</button>
+                <button id="connecting-btn" class="button" disabled hidden><span class="spinner"></span> <span data-it="Collegamento…">Connecting…</span></button>
+                <button id="disconnect-btn" class="button destructive" hidden data-it="Scollega">Disconnect</button>
+                <button id="disconnecting-btn" class="button" disabled hidden><span class="spinner"></span> <span data-it="Scollegamento…">Disconnecting…</span></button>
+            </section>
+
+            <h2 class="section-header" data-it="Registrazione">Recording</h2>
+            <section class="card record">
+                <label class="record-name">
+                    <input type="text" id="filename" placeholder="Name of the recording" data-it-placeholder="Nome della registrazione"
+                        autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+                    <span class="record-extension">.csv</span>
+                </label>
+                <button id="record-btn" class="rec-button" aria-label="Start recording" data-it-aria-label="Avvia la registrazione"><span></span></button>
+            </section>
+            <p class="note" id="recording-status" data-it="I dati grezzi di tutti i canali, come &quot;Start Recording&quot; di Chords. Li trovi nell'app File › EEG Lab.">The raw data of all the channels, like "Start Recording" in Chords. You find them in the Files app › EEG Lab.</p>
+
+            <h2 class="section-header">App</h2>
+            <section id="groups" class="groups"></section>
+        </main>
+    </div>
+
+    <!-- list of the apps of a group -->
+    <div id="group-view" class="view right" aria-hidden="true">
+        <nav class="nav-bar">
+            <span class="bar-side">
+                <button id="back" class="nav-back"><i class="fas fa-chevron-left"></i><span>EEG Lab</span></button>
+            </span>
+            <span class="bar-title" id="group-title-small"></span>
+            <span class="bar-side right"></span>
+        </nav>
+        <main class="content">
+            <h1 class="large-title" id="group-title"></h1>
+            <p class="large-subtitle" id="group-text"></p>
+            <section class="card list" id="app-grid"></section>
+        </main>
+    </div>
+
+    <!-- short notices (like the Chords ones at the bottom right) -->
+    <div id="connection-status" class="toast" hidden>
+        <span id="status-icon"></span><span id="status-text"></span>
+    </div>
+
+    <!-- the app windows (separate windows on the PC) -->
+    <div id="windows"></div>
+
+    <script type="module" src="js/chords/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Whitelist: only the open-source code is tracked. Everything else in this folder
+# (recordings, virtual environments, the Chords-Python clone, personal notes) stays local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
+!/docs/
+!/eeg-lab/
+!/eeg-iphone/
+
+# Generated or local-only files inside the tracked folders
+__pycache__/
+*.pyc
+/eeg-lab/chords_backup/
+/eeg-iphone/node_modules/
+/eeg-iphone/PIANO.md
+/eeg-iphone/sito/
+.build/
+*.ipa

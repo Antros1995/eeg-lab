@@ -1,0 +1,259 @@
+/* "My EEG Lab" tiles in iOS style: large titles, rounded groups, rows like the Settings app.
+   The colors are those of style_apple.css (light/dark); the experiment page is always dark. */
+.eeglab {
+  background: var(--ios-background);
+  color: var(--ios-text);
+  font: 17px/1.42 var(--ios-font);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: background 0.3s;
+}
+.eeglab .eb-page { max-width: 760px; margin: 0 auto; padding: 4px 16px calc(20px + env(safe-area-inset-bottom)); }
+.eeglab .eb-page[hidden], .eeglab [hidden] { display: none !important; }
+.eeglab .eb-heading { padding: 10px 4px 6px; }
+.eeglab .eb-title { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin: 0; }
+.eeglab .eb-subtitle { font-size: 17px; color: var(--ios-muted); margin: 6px 0 0; }
+.eeglab .eb-header {
+  font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; color: var(--ios-muted);
+  margin: 26px 16px 7px; line-height: 1.3;
+}
+.eeglab .eb-group { background: var(--ios-card); border-radius: 12px; overflow: hidden; }
+.eeglab .eb-text { padding: 14px 16px; font-size: 16px; line-height: 1.47; }
+.eeglab .eb-text > :first-child { margin-top: 0; }
+.eeglab .eb-text > :last-child { margin-bottom: 0; }
+.eeglab .eb-text h3 { font-size: 17px; font-weight: 600; margin: 16px 0 4px; letter-spacing: -0.02em; }
+.eeglab .eb-text p { margin: 6px 0; }
+.eeglab .eb-text ul, .eeglab .eb-text ol { padding-left: 22px; margin: 6px 0; }
+.eeglab ul { list-style: disc; }
+.eeglab ol { list-style: decimal; }
+.eeglab li { margin: 4px 0; }
+.eeglab li::marker { color: var(--ios-muted); }
+.eeglab b { font-weight: 600; }
+.eeglab .eb-note { font-size: 13px; color: var(--ios-muted); margin: 8px 16px; line-height: 1.38; }
+.eeglab .eb-muted, .eeglab .muted { color: var(--ios-muted); }
+.eeglab .eb-warning { color: var(--ios-yellow-text); }
+.eeglab .green { color: var(--ios-green); }
+.eeglab .yellow { color: var(--ios-yellow-text); }
+.eeglab .red { color: var(--ios-red); }
+.eeglab pre { white-space: pre-wrap; font-size: 12px; }
+.eeglab table { border-collapse: collapse; margin: 8px 0; font-size: 15px; width: 100%; }
+.eeglab th { text-align: left; font-weight: 600; color: var(--ios-muted); font-size: 13px; padding: 6px 10px 6px 0; }
+.eeglab td { padding: 7px 10px 7px 0; border-top: 0.5px solid var(--ios-separator); vertical-align: top; }
+.eeglab .layout-table td { padding: 6px 14px 6px 0; }
+
+/* headband drawing */
+.eeglab .headband-drawing { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+.eeglab .svg-label { font-size: 15px; font-weight: 600; fill: var(--ios-text); }
+.eeglab .svg-muted { font-size: 12px; fill: var(--ios-muted-solid); }
+.eeglab .eb-electrodes { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 18px; align-items: start; }
+.eeglab .eb-check-drawing { padding: 10px; margin-top: 12px; }
+.eeglab .eb-check-drawing .headband-drawing { max-width: 230px; }
+
+/* form rows (like the Settings app) */
+.eeglab .eb-row { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 5px 16px; position: relative; }
+.eeglab .eb-row + .eb-row::before, .eeglab .eb-item + .eb-item::before {
+  content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 0.5px solid var(--ios-separator);
+}
+.eeglab .eb-row-label { flex: 1; min-width: 0; font-size: 17px; }
+.eeglab .eb-row.eb-row-text .eb-row-label { flex: none; }
+.eeglab .eb-select {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ios-muted);
+  font: inherit; font-size: 17px; text-align: right; text-align-last: right; padding: 6px 22px 6px 0; max-width: 62%;
+  cursor: pointer; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16' viewBox='0 0 10 16'%3E%3Cpath d='M1.5 6 5 2.5 8.5 6M1.5 10 5 13.5 8.5 10' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right center; text-overflow: ellipsis;
+}
+.eeglab .eb-select option { color: initial; }
+.eeglab .eb-field {
+  flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--ios-text);
+  text-align: right; outline: none; padding: 8px 0;
+}
+.eeglab .eb-field::placeholder { color: var(--ios-tertiary); }
+.eeglab .eb-switch {
+  -webkit-appearance: none; appearance: none; flex: none; width: 51px; height: 31px; border-radius: 16px; margin: 0;
+  background: var(--ios-fill-2); position: relative; cursor: pointer; transition: background 0.25s; outline: none;
+}
+.eeglab .eb-switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16); transition: transform 0.25s;
+}
+.eeglab .eb-switch:checked { background: var(--ios-green); }
+.eeglab .eb-switch:checked::after { transform: translateX(20px); }
+
+/* buttons */
+.eeglab .eb-actions { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 6px; }
+.eeglab .eb-page > .eb-actions:last-child {
+  position: sticky; bottom: 0; z-index: 3; margin-bottom: calc(-20px - env(safe-area-inset-bottom));
+  padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--ios-background) 72%, transparent);
+}
+.eeglab .eb-button {
+  -webkit-appearance: none; appearance: none; border: 0; border-radius: 14px; min-height: 50px; padding: 0 20px;
+  font: 600 17px var(--ios-font); letter-spacing: -0.01em; background: var(--ios-fill); color: var(--ios-accent);
+  cursor: pointer; transition: opacity 0.15s, transform 0.1s; -webkit-tap-highlight-color: transparent;
+}
+.eeglab .eb-button:active { opacity: 0.55; }
+.eeglab .eb-button.primary { background: var(--ios-accent); color: #fff; }
+.eeglab .eb-button.plain { background: transparent; font-weight: 400; min-height: 44px; }
+.eeglab .eb-button:disabled { opacity: 0.35; cursor: default; }
+
+/* progress */
+.eeglab .eb-progress { height: 4px; border-radius: 2px; background: var(--ios-fill-2); overflow: hidden; margin: 6px 4px 0; }
+.eeglab .eb-progress-fill { height: 100%; width: 0; background: var(--ios-accent); border-radius: 2px; transition: width 0.45s linear; }
+
+/* list of the channels with the traffic light */
+.eeglab .eb-list { margin-top: 14px; }
+.eeglab .eb-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 16px; position: relative; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background 0.2s; }
+.eeglab .eb-item + .eb-item::before { left: 42px; }
+.eeglab .eb-item.chosen { background: var(--ios-fill); }
+.eeglab .eb-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ios-gray); margin-top: 4px;
+  transition: background 0.3s; }
+.eeglab .eb-item-texts { flex: 1; min-width: 0; }
+.eeglab .eb-item-title { font-size: 17px; }
+.eeglab .eb-item-sub { font-size: 14px; color: var(--ios-muted); line-height: 1.35; }
+.eeglab .eb-item-advice { font-size: 14px; color: var(--ios-text); margin-top: 4px; }
+.eeglab .eb-plot { height: 220px; }
+
+/* experiment page (always dark) */
+.eeglab.eb-dark { background: #000; }
+.eeglab .eb-run { display: flex; flex-direction: column; min-height: 100%; max-width: 980px; padding-top: 6px; }
+.eeglab .eb-high { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.eeglab .eb-spacer { flex: 1; }
+.eeglab .eb-data { font-size: 13px; }
+.eeglab .eb-rec { color: var(--ios-red); animation: eb-blink 2s ease-in-out infinite; }
+@keyframes eb-blink { 50% { opacity: 0.25; } }
+.eeglab .eb-stop { min-height: 34px; padding: 0 14px; border-radius: 17px; font-size: 15px; color: var(--ios-red); }
+.eeglab .eb-large { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; text-align: center; margin: 5vh 0 6px; line-height: 1.15; }
+.eeglab .eb-medium { font-size: 17px; color: var(--ios-muted); text-align: center; max-width: 560px; margin: 0 auto; }
+.eeglab .eb-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 12px 0;
+  min-height: 120px; }
+.eeglab .eb-center > .sc-monitor { align-self: stretch; }
+.eeglab .eb-cross { font-size: 72px; font-weight: 200; line-height: 1; color: var(--ios-muted); user-select: none; }
+.eeglab .eb-count { font: 200 46px var(--ios-font-rounded); font-variant-numeric: tabular-nums; text-align: center; letter-spacing: 0; }
+.eeglab .eb-low { padding: 14px 4px calc(10px + env(safe-area-inset-bottom)); }
+.eeglab .eb-low .eb-progress-fill { transition: none; }
+.eeglab .eb-run { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* results */
+.eeglab .eb-results h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 8px; }
+.eeglab .eb-results small { color: var(--ios-muted); }
+.eeglab .eb-results ul { list-style: none; padding-left: 0; }
+.eeglab .eb-figure figure { margin: 14px 0 0; padding: 10px 10px 12px; }
+.eeglab .eb-figure figcaption { color: var(--ios-muted); font-size: 13px; margin: 6px 6px 0; }
+.eeglab .figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4px 12px; }
+.eeglab .svg-plot { width: 100%; height: auto; display: block; }
+.eeglab .svg-title { font-size: 13px; font-weight: 600; fill: var(--ios-text); }
+.eeglab .svg-axis { font-size: 11px; fill: var(--ios-muted-solid); }
+.eeglab .svg-grid { stroke: var(--ios-separator); stroke-width: 1; }
+.eeglab .svg-border { stroke: var(--ios-tertiary); stroke-width: 1; }
+
+/* report over the window */
+.eb-top { position: absolute; inset: 0; z-index: 20; background: #fff; display: flex; flex-direction: column; }
+.eb-top-bar {
+  display: flex; align-items: center; justify-content: flex-end; position: relative; min-height: 48px; padding: 0 6px;
+  background: var(--ios-bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 0.5px solid var(--ios-separator); font: 17px var(--ios-font); color: var(--ios-text);
+}
+.eb-top-title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; pointer-events: none; }
+.eb-top-bar .eb-button {
+  position: relative; border: 0; background: transparent; color: var(--ios-accent); font: 600 17px var(--ios-font);
+  padding: 0 12px; min-height: 44px; cursor: pointer;
+}
+.eb-frame { flex: 1; border: 0; width: 100%; background: #fff; }
+
+/* Signal check: monitor */
+.eeglab .sc-monitor { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; text-align: left; }
+.eeglab .sc-monitor .eb-header:first-child { margin-top: 6px; }
+.eeglab .sc-right { min-width: 0; }
+.eeglab .sc-actions { margin-top: 14px; }
+
+@media (max-width: 760px) {
+  .eeglab .eb-page { padding-left: 16px; padding-right: 16px; }
+  .eeglab .eb-electrodes { grid-template-columns: 1fr; }
+  .eeglab .eb-electrodes .headband-drawing { max-width: 240px; }
+  .eeglab .sc-monitor { grid-template-columns: 1fr; }
+  .eeglab .sc-item:not(.chosen) .sc-advice, .eeglab .eb-item:not(.chosen) .sc-advice { display: none; }
+  .eeglab .sc-actions { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 2; }
+  .eeglab .eb-large { font-size: 30px; margin-top: 3vh; }
+  .eeglab .eb-plot { height: 190px; }
+}
+.eeglab .svg-head { fill: var(--ios-card-2); stroke: var(--ios-tertiary); }
+.eeglab .svg-band { stroke: var(--ios-accent); }
+.eeglab .svg-snap { stroke: var(--ios-card); }
+.eeglab .eb-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.eeglab .eb-table table { min-width: 560px; }
+.eeglab .eb-center.eb-flash { animation: eb-flash-fade 0.6s ease-out; border-radius: 24px; }
+@keyframes eb-flash-fade { from { background: rgba(255, 255, 255, 0.1); } to { background: transparent; } }
+
+/* Virtual LED */
+.eeglab .led { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.eeglab .led-light {
+  --off: rgb(60, 60, 48);
+  width: min(52vw, 220px); aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.22), transparent 55%), var(--off);
+  box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background 0.25s, box-shadow 0.35s;
+}
+.eeglab .led.on .led-light {
+  background: radial-gradient(circle at 38% 32%, #fffbe6, #ffe27a 38%, #ffc935 72%, #f5a700);
+  box-shadow: 0 0 60px 18px rgba(255, 204, 64, 0.55), 0 0 140px 50px rgba(255, 190, 40, 0.25), inset 0 -8px 20px rgba(200, 120, 0, 0.35);
+}
+.eeglab .led-message { font-size: 15px; color: rgba(255, 255, 255, 0.75); }
+.eeglab .led.on .led-message { color: #5a3d00; }
+.eeglab .led-bar { position: relative; width: min(60vw, 260px); height: 8px; border-radius: 4px; background: var(--ios-fill-2); }
+.eeglab .led-level { height: 100%; width: 0; border-radius: 4px; background: var(--ios-accent); transition: width 0.25s linear, background 0.25s; }
+.eeglab .led.on .led-level { background: var(--ios-yellow); }
+.eeglab .led-threshold { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 1px; background: #fff; }
+.eeglab .led-small .led-light { width: min(26vw, 120px); }
+.eeglab .led-small { gap: 12px; }
+.eeglab .led-small .led-bar { width: min(34vw, 160px); }
+
+/* LED flashing light */
+.eeglab .ssvep { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.eeglab .ssvep-row { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 4%; }
+.eeglab .ssvep-cross { font-size: 72px; font-weight: 200; color: var(--ios-muted); width: 30%; text-align: center; }
+.eeglab .ssvep-square { width: min(34vw, 34vh, 260px); aspect-ratio: 1; background: #1c1c1e; border: 1px solid #3a3a3c; }
+.eeglab .eb-danger { background: rgba(255, 59, 48, 0.12); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.eeglab .eb-danger > b:first-child { color: var(--ios-red); font-size: 17px; }
+
+/* Go/NoGo: the letter in the middle */
+.eeglab .stimulus { font: 600 min(30vw, 150px) var(--ios-font-rounded); line-height: 1; color: #fff; min-height: 1em; user-select: none; }
+.eeglab .stimulus.cross { font-weight: 200; font-size: 72px; color: var(--ios-muted); }
+.eeglab .eb-run { touch-action: manipulation; }
+
+/* Oddball: final count and "Try the sounds" */
+.eeglab .eb-counter { width: min(100%, 340px); display: flex; flex-direction: column; align-items: stretch; }
+.eeglab .eb-field.eb-field-large { font: 300 44px var(--ios-font-rounded); text-align: center; padding: 10px; border-radius: 14px;
+  background: var(--ios-fill); color: #fff; width: 100%; }
+.eeglab .eb-counter .eb-actions { margin-top: 16px; }
+.eeglab .eb-row-button { justify-content: flex-start; }
+.eeglab .eb-button.eb-link { background: transparent; padding: 0; min-height: 44px; font-weight: 400; }
+
+/* Meditation: end-of-session questions (dark page) */
+.eeglab .eb-questions { width: min(100%, 440px); display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.eeglab .q-group { background: var(--ios-card); border-radius: 14px; padding: 14px 16px; }
+.eeglab .q-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.eeglab .q-label { font-size: 17px; font-weight: 600; }
+.eeglab .q-scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.eeglab .q-score {
+  -webkit-appearance: none; appearance: none; border: 0; height: 44px; border-radius: 12px; cursor: pointer;
+  font: 600 18px var(--ios-font-rounded); background: var(--ios-fill); color: var(--ios-text);
+  transition: background 0.15s, transform 0.1s;
+}
+.eeglab .q-score:active { transform: scale(0.94); }
+.eeglab .q-score.chosen { background: var(--ios-accent); color: #fff; }
+.eeglab .q-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; color: var(--ios-muted); }
+.eeglab .q-steps { display: flex; align-items: center; gap: 4px; background: var(--ios-fill); border-radius: 10px; padding: 2px; }
+.eeglab .q-steps button { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ios-text);
+  width: 40px; height: 34px; font: 400 22px var(--ios-font); cursor: pointer; border-radius: 8px; }
+.eeglab .q-steps button:active { background: var(--ios-fill-2); }
+.eeglab .q-steps output { min-width: 34px; text-align: center; font: 600 17px var(--ios-font-rounded); font-variant-numeric: tabular-nums; }
+.eeglab .q-segments { display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 9px; background: var(--ios-fill); min-width: 120px; }
+.eeglab .q-segments button { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--ios-text);
+  height: 32px; border-radius: 7px; font: 500 15px var(--ios-font); cursor: pointer; }
+.eeglab .q-segments button.chosen { background: #636366; font-weight: 600; }
+.eeglab .q-notes { width: 100%; }
+.eeglab .eb-questions .eb-actions { margin-top: 4px; }

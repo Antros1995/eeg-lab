@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EEG Lab · Bluetooth test</title>
+<link rel="stylesheet" href="ble_check.css">
+<script type="module" src="js/ble_check.js"></script>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">‹ Chords</a>
+  <h1 data-it="Prova Bluetooth">Bluetooth test</h1>
+  <p class="subtitle" data-it="Controlla che i dati della scheda arrivino interi a questo dispositivo. Non registra niente.">Checks that the board data reach this device complete. It records nothing.</p>
+
+  <section class="card">
+    <div class="buttons">
+      <button id="connect" class="primary" data-it="Collega la scheda">Connect the board</button>
+      <button id="simulator" data-it="Usa il simulatore">Use the simulator</button>
+      <button id="disconnect" hidden data-it="Scollega">Disconnect</button>
+    </div>
+    <p id="status" class="status" role="status" data-it="Non collegato.">Not connected.</p>
+    <p id="bluetooth-note" class="warning-band" hidden></p>
+    <p class="explain" data-it="Prima di collegare: accendi la scheda e chiudi Chords e le altre pagine collegate
+      (sul PC o in Chrome), perché la scheda accetta un solo collegamento alla volta.">Before connecting: switch the
+      board on and close Chords and the other connected pages (on the PC or in Chrome), because the board accepts only
+      one connection at a time.</p>
+  </section>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="label" data-it="Campioni al secondo">Samples per second</div>
+      <div class="value" id="v-rate">–</div>
+      <div class="note" data-it="giusto: circa 500">right: about 500</div>
+    </div>
+    <div class="tile">
+      <div class="label" data-it="Campioni persi">Lost samples</div>
+      <div class="value" id="v-lost">–</div>
+      <div class="note" id="n-lost" data-it="dai salti del contatore">from the counter jumps</div>
+    </div>
+    <div class="tile">
+      <div class="label" data-it="Tempo collegato">Time connected</div>
+      <div class="value" id="v-time">–</div>
+      <div class="note" id="n-time">&nbsp;</div>
+    </div>
+    <div class="tile">
+      <div class="label" data-it="Scheda">Board</div>
+      <div class="value small" id="v-board">–</div>
+      <div class="note" id="n-board">&nbsp;</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2 data-it="Esito">Outcome</h2>
+    <div id="outcome" class="outcome waiting"><span class="icon">…</span><span id="outcome-text" data-it="Collega la scheda: il giudizio arriva dopo 20 secondi.">Connect the board: the verdict comes after 20 seconds.</span></div>
+  </section>
+
+  <section class="card">
+    <div class="title-row">
+      <h2 data-it="Segnale dal vivo">Live signal</h2>
+      <label><input type="checkbox" id="raw"> <span data-it="mostra il grezzo">show the raw signal</span></label>
+    </div>
+    <p class="explain" id="plot-explain"></p>
+    <canvas id="plot" height="0" aria-label="Live signal of the channels" data-it-aria-label="Segnale dal vivo dei canali"></canvas>
+  </section>
+
+  <section class="card">
+    <h2 data-it="Cosa è successo">What happened</h2>
+    <ul id="events" class="events"><li class="empty" data-it="Ancora niente.">Nothing yet.</li></ul>
+  </section>
+
+  <details class="card">
+    <summary data-it="Come funziona">How it works</summary>
+    <ul class="explain" data-it="<li>La scheda manda 500 campioni al secondo per canale, a gruppi di 10 (50 pacchetti al secondo).</li>
+      <li>Ogni campione ha un contatore che cresce di 1: se salta, mancano dei campioni e li conto come <em>persi</em>.</li>
+      <li>Giudizio: <strong>a posto</strong> con 490-510 campioni/s e meno dello 0,1% persi; <strong>qualche perdita</strong> fino all'1%; sopra, <strong>collegamento instabile</strong> (avvicina il dispositivo alla scheda, togli ostacoli).</li>
+      <li>Il simulatore manda pacchetti finti nello stesso formato della scheda: serve a provare la pagina senza scheda.</li>
+      <li>I valori sono conteggi dell'ADC (non microvolt), come nel programma del PC.</li>">
+      <li>The board sends 500 samples per second per channel, in groups of 10 (50 packets per second).</li>
+      <li>Every sample has a counter that grows by 1: if it jumps, some samples are missing and I count them as <em>lost</em>.</li>
+      <li>Verdict: <strong>fine</strong> with 490-510 samples/s and less than 0.1% lost; <strong>some losses</strong> up to 1%; above that, <strong>unstable connection</strong> (move the device closer to the board, remove obstacles).</li>
+      <li>The simulator sends fake packets in the same format as the board: it is for trying the page without the board.</li>
+      <li>The values are ADC counts (not microvolts), as in the PC program.</li>
+    </ul>
+  </details>
+</main>
+</body>
+</html>

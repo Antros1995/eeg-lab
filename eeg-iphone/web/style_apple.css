@@ -1,0 +1,60 @@
+/* iOS system colors and fonts (Human Interface Guidelines), light and dark.
+   The dark theme follows the iPhone: home.js puts the class "dark" on <html> when the system is dark.
+   .eb-dark forces the dark theme (experiment pages: no bright light in the eyes). */
+:root {
+  color-scheme: light;
+  --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --ios-font-rounded: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  --ios-background: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-card-2: #f2f2f7;
+  --ios-text: #000000;
+  --ios-muted: rgba(60, 60, 67, 0.6);
+  --ios-muted-solid: #8a8a8e;
+  --ios-tertiary: rgba(60, 60, 67, 0.3);
+  --ios-separator: rgba(60, 60, 67, 0.22);
+  --ios-fill: rgba(120, 120, 128, 0.12);
+  --ios-fill-2: rgba(120, 120, 128, 0.2);
+  --ios-accent: #007aff;
+  --ios-green: #34c759;
+  --ios-yellow: #ffcc00;
+  --ios-yellow-text: #a05a00;
+  --ios-orange: #ff9500;
+  --ios-red: #ff3b30;
+  --ios-purple: #af52de;
+  --ios-indigo: #5856d6;
+  --ios-cyan: #32ade6;
+  --ios-pink: #ff2d55;
+  --ios-teal: #00c7be;
+  --ios-brown: #a2845e;
+  --ios-gray: #8e8e93;
+  --ios-bar: rgba(249, 249, 249, 0.8);
+}
+html.dark,
+.eb-dark {
+  color-scheme: dark;
+  --ios-background: #000000;
+  --ios-card: #1c1c1e;
+  --ios-card-2: #2c2c2e;
+  --ios-text: #ffffff;
+  --ios-muted: rgba(235, 235, 245, 0.6);
+  --ios-muted-solid: #98989f;
+  --ios-tertiary: rgba(235, 235, 245, 0.3);
+  --ios-separator: rgba(84, 84, 88, 0.65);
+  --ios-fill: rgba(118, 118, 128, 0.24);
+  --ios-fill-2: rgba(118, 118, 128, 0.36);
+  --ios-accent: #0a84ff;
+  --ios-green: #30d158;
+  --ios-yellow: #ffd60a;
+  --ios-yellow-text: #ffd60a;
+  --ios-orange: #ff9f0a;
+  --ios-red: #ff453a;
+  --ios-purple: #bf5af2;
+  --ios-indigo: #5e5ce6;
+  --ios-cyan: #64d2ff;
+  --ios-pink: #ff375f;
+  --ios-teal: #63e6e2;
+  --ios-brown: #ac8e68;
+  --ios-gray: #8e8e93;
+  --ios-bar: rgba(22, 22, 24, 0.8);
+}

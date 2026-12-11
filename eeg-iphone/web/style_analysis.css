@@ -1,0 +1,49 @@
+/* Analysis section (js/analysis/): stack of pages with "Back", lists like the iPhone Settings, pages in the iframe. */
+.an { background: var(--ios-background); color: var(--ios-text); font: 15px/1.35 var(--ios-font); }
+.an-stack { position: absolute; inset: 0; overflow: hidden; }
+.an-page {
+  position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--ios-background);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), filter 0.32s;
+}
+.an-page.entering, .an-page.leaving { transform: translateX(100%); }
+.an-page.under { transform: translateX(-28%); filter: brightness(0.92); }
+.an-bar {
+  flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 44px;
+  padding: 0 8px; border-bottom: 0.5px solid var(--ios-separator); background: var(--ios-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.an-back {
+  justify-self: start; display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  padding: 8px 6px; color: var(--ios-accent); font-size: 17px; cursor: pointer;
+}
+.an-back i { font-size: 18px; }
+.an-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-bar-title { font-size: 17px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.an-bar-right { justify-self: end; }
+.an-content { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.an-content.scrollable { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 24px; display: block; }
+.an-frame { flex: 1; width: 100%; border: 0; display: block; background: transparent; }
+.an-waiting { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 60px 20px; color: var(--ios-muted); font-size: 15px; }
+.an-empty { padding: 60px 24px; text-align: center; }
+.an-empty-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.an-empty-text { color: var(--ios-muted); font-size: 15px; line-height: 1.4; max-width: 420px; margin: 0 auto; }
+
+/* Journal */
+.an-head { position: sticky; top: 0; z-index: 2; padding: 12px 0 8px; background: var(--ios-background); }
+.an-section { margin: 18px 4px 7px; font-size: 13px; font-weight: 400; color: var(--ios-muted); text-transform: uppercase; letter-spacing: 0.02em; }
+.an-list .app-row { cursor: pointer; }
+.an-label { flex: none; font-size: 12px; font-weight: 600; color: var(--ios-muted); background: var(--ios-fill);
+  border-radius: 6px; padding: 2px 7px; }
+.an-note { color: var(--ios-muted); font-size: 13px; line-height: 1.4; margin: 14px 4px 0; }
+
+/* Compare */
+.an-choices { flex: none; display: grid; gap: 8px; padding: 10px 16px; border-bottom: 0.5px solid var(--ios-separator); }
+.an-choice { display: flex; align-items: center; gap: 10px; }
+.an-letter { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: #fff; }
+.an-letter.a { background: #257de0; }
+.an-letter.b { background: #e76624; }
+.an-select { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px; border: 0; font: 15px var(--ios-font);
+  background: var(--ios-card); color: var(--ios-text); }
+.an-zone { flex: 1; min-height: 0; display: flex; flex-direction: column; }
